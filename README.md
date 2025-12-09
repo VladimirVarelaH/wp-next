@@ -34,3 +34,31 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Instalación
+### 1. Instalar dependencias
+```bash
+npm install
+```
+### 2. Configurar variables de entorno
+Crea un archivo `.env` en la raíz del proyecto y agrega tu conexión a la base de datos MariaDB/MySQL:
+```.env
+DATABASE_URL="mysql://usuario:contraseña@localhost:3306/nombre_base"
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=usuario
+DB_PASSWORD=contraseña
+DB_NAME=nombre_base
+```
+### 3. Generar el cliente de Prisma
+```bash
+npx prisma generate
+```
+### 4. Sincronizar el esquema con la base de datos existente
+```bash
+npx prisma db pull
+```
+### 5. Levantar la aplicación en desarrollo
+```bash
+npm run dev
+```
